@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大学祭 レイアウト</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="layout.js"></script>
+  <script defer src="export.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- 操作パネルと教室を分け、配置中も選択状態を確認できるようにする。 -->
+  <header><div><a class="igl-return" href="../../">← IGLに戻る</a><br><span class="eyebrow">FESTIVAL PLANNER</span><h1>大学祭 レイアウト</h1></div><span id="save-status" role="status">保存を確認中</span></header>
+  <main>
+    <aside>
+      <section><h2>配置物を追加</h2><label for="item-type">種類</label><select id="item-type"><option value="desk">机 · 1 × 2マス</option><option value="monitor">モニター · 1 × 2マス</option></select><button id="add" class="primary">＋ 追加する</button><p>モニターは選択した机に載せます。空の机があれば自動で選びます。</p></section>
+      <!-- 自由ブロックは既存の机・モニターと分け、寸法と見た目を指定して作る。 -->
+      <section><h2>自由ブロックを追加</h2><form id="block-form">
+        <label for="block-name">名前</label><input id="block-name" maxlength="80" required placeholder="例：受付">
+        <div class="dimensions"><label>横（マス）<input id="block-width" type="number" min="1" max="50" value="2" required></label><span>×</span><label>縦（マス）<input id="block-height" type="number" min="1" max="50" value="1" required></label></div>
+        <label for="block-color">色</label><input id="block-color" type="color" value="#a78bca">
+        <button type="submit" class="primary">＋ ブロックを追加</button>
+      </form></section>
+      <section><h2>選択中の配置物</h2><div id="selection">未選択</div><div class="actions"><button id="rotate" disabled>↻ 回転</button><button id="delete" disabled>削除</button></div><p>回転は机か自由ブロックを選択して操作します。机上のモニターも一緒に動きます。</p></section>
+      <section><h2>教室のサイズ</h2><div class="dimensions"><label>横（マス）<input id="room-width" type="number" min="4" max="50" value="26"></label><span>×</span><label>縦（マス）<input id="room-height" type="number" min="4" max="50" value="16"></label></div><button id="resize">サイズを適用</button><p>配置物がはみ出す変更はできません。</p></section>
+      <section><h2>配置をリセット</h2><p>26×16マス・机51台。指定の机配置に、黒板側の空白2行を追加しています。</p><button id="reset-layout">デフォルト配置に戻す</button><p>現在の配置を置き換えます。追加したモニター・自由ブロックは削除されます。</p></section>
+      <div class="legend"><span><i class="desk-key"></i>机</span><span><i class="monitor-key"></i>モニター</span></div>
+    </aside>
+    <article>
+      <div class="canvas-heading"><div><h2>教室の配置</h2><p>ドラッグで移動 ／ Shift＋クリックで複数選択</p></div><div class="canvas-tools"><span id="count"></span><button id="export-image">教室を画像保存</button></div></div>
+      <!-- 方角は配置物として扱わず、教室の外の案内として表示する。 -->
+      <p class="orientation">プロジェクター</p>
+      <div id="board-container"><div id="board" aria-label="教室の配置図"></div></div>
+      <div id="message" role="status" aria-live="polite">机をドラッグして配置を調整できます。</div>
+      <p class="hint">Shift＋クリックで選択を追加・解除し、Shiftを離して選択済みの机をドラッグするとまとめて移動できます。通常のクリックで単体選択に戻ります。矢印キーでも移動できます。回転（R）・削除（Delete）は単体選択時に使えます。モニターをクリックするとテキスト編集、ドラッグすると別の机に載せ替えられます。</p>
+    </article>
+  </main>
+  <!-- ネイティブのダイアログで、入力中のドラッグやショートカットを防ぐ。 -->
+  <dialog id="monitor-dialog" aria-labelledby="monitor-dialog-title">
+    <form id="monitor-form">
+      <h2 id="monitor-dialog-title">モニターのテキスト</h2>
+      <label for="monitor-text">名前・用途など（80文字まで）</label>
+      <textarea id="monitor-text" rows="3" maxlength="80" placeholder="例：ゲーム体験①"></textarea>
+      <p>空欄で保存すると「モニター」と表示します。</p>
+      <div class="dialog-actions"><button type="button" id="cancel-monitor">キャンセル</button><button type="submit" class="primary">保存</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
+

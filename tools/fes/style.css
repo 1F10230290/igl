@@ -1,0 +1,63 @@
+:root { font-family: "Yu Gothic UI", "Meiryo", sans-serif; color: #243b3b; background: #f3f5f2; font-synthesis: none; --cell: 36px; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 25px 36px; border-bottom: 1px solid #dce3df; background: #fff; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #607c74; }
+h1 { margin: 5px 0 0; font-size: 24px; }
+#save-status { font-size: 12px; color: #55756a; background: #edf4ee; padding: 8px 12px; border-radius: 6px; }
+main { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 20px; width: 100%; margin: auto; }
+aside, article { background: #fff; border: 1px solid #dce3df; border-radius: 10px; }
+aside { padding: 16px; align-self: start; }
+section + section { border-top: 1px solid #e5ebe6; padding-top: 20px; margin-top: 22px; }
+h2 { font-size: 15px; margin: 0 0 14px; }
+p { font-size: 12px; color: #6b7975; line-height: 1.8; margin: 10px 0 0; }
+label { display: block; font-size: 12px; margin-bottom: 6px; }
+button, select, input { font: inherit; border: 1px solid #cbd7cf; border-radius: 6px; padding: 10px; background: #fff; color: inherit; }
+button { cursor: pointer; font-size: 13px; }
+button:hover:enabled { background: #edf3ed; border-color: #739785; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #77a993; outline-offset: 3px; }
+select, #add, #resize { width: 100%; }
+/* 名前・寸法・色を指定して追加する操作を、サイドパネル内に収める。 */
+#block-name, #block-form button { width: 100%; }
+#block-form .dimensions { margin-top: 10px; }
+#block-color { display: block; width: 100%; height: 40px; padding: 4px; }
+.item.block { z-index: 1; }
+.item.block.dragging { z-index: 5; }
+/* 操作や方角の案内は、画像に出力する教室とは分けて表示する。 */
+#reset-layout { width: 100%; margin-top: 10px; }
+.orientation { margin: 0 0 12px; color: #426352; text-align: center; }
+/* 教室は画面幅に合わせて全体を表示する。 */
+#board { margin-inline: auto; }
+.primary { margin-top: 10px; background: #315e4e; color: #fff; border-color: #315e4e; }
+.primary:hover:enabled { background: #254a3d; }
+#selection { min-height: 40px; font-size: 13px; line-height: 1.8; }
+.actions { display: flex; gap: 8px; margin-top: 8px; }.actions button { flex: 1; }
+.dimensions { display: flex; align-items: center; gap: 9px; }.dimensions label { flex: 1; min-width: 0; }.dimensions input { width: 100%; margin-top: 6px; }
+.legend { display: flex; gap: 18px; margin-top: 24px; font-size: 11px; }.legend span { display: flex; gap: 6px; align-items: center; }.legend i { width: 12px; height: 12px; border-radius: 2px; }.desk-key { background: #d3ad78; }.monitor-key { background: #628eaa; }
+article { padding: 24px; min-width: 0; align-self: start; }.canvas-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }.canvas-heading h2 { margin-bottom: 3px; }.canvas-heading p { margin: 0; }#count { font-size: 12px; color: #6b7975; }
+#board-container { width: 100%; background: #f7f9f6; }
+.canvas-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.canvas-heading { gap: 12px; flex-wrap: wrap; }
+/* 高さ制限を設けず、教室内でのスクロールをなくす。 */
+#board { position: relative; width: calc(var(--cols) * var(--cell)); height: calc(var(--rows) * var(--cell)); background-color: #fcfcf8; background-image: linear-gradient(to right, #e0e5da 1px, transparent 1px), linear-gradient(to bottom, #e0e5da 1px, transparent 1px); background-size: var(--cell) var(--cell); border: 2px solid #829386; box-sizing: content-box; touch-action: none; }
+.item { position: absolute; padding: 0; border-radius: 3px; user-select: none; touch-action: none; cursor: grab; font-size: var(--item-font, 11px); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.item.desk { background: #d3ad78; border: 2px solid #b18c58; color: #4e3e28; z-index: 1; }
+/* モニターの論理サイズは机と同じ。表示を内側に寄せ、下の机の色も見せる。 */
+.item.monitor { background: #628eaa; border: 2px solid #426e8a; color: #fff; z-index: 2; }
+.item.monitor:hover:enabled { background: #628eaa; }.item.desk:hover:enabled { background: #d3ad78; }
+dialog { width: min(440px, calc(100vw - 32px)); border: 1px solid #cbd7cf; border-radius: 10px; padding: 24px; color: #243b3b; }
+dialog::backdrop { background: #122a2566; }
+textarea { width: 100%; resize: vertical; font: inherit; border: 1px solid #cbd7cf; border-radius: 6px; padding: 10px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }.dialog-actions .primary { margin-top: 0; }
+.item.selected { outline: 3px solid #295b4b; outline-offset: 2px; z-index: 3; }.item.dragging { opacity: .65; cursor: grabbing; pointer-events: none; z-index: 5; }.item.invalid { outline-color: #ba4d41; }
+/* 机を選択しても机上のモニターを覆わず、引き続きクリックできるようにする。 */
+.item.desk.selected { z-index: 1; }
+.item.desk.dragging { z-index: 5; }
+#message { margin-top: 16px; padding: 12px 14px; background: #f0f5f0; color: #426352; font-size: 13px; border-radius: 5px; min-height: 42px; }#message.error { background: #fff0ec; color: #a14432; }.hint { margin-top: 12px; }
+@media(max-width: 850px) { header { padding: 20px; } main { padding: 20px; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; } aside, article { padding: 16px; } }
+@media(max-width: 620px) { main { grid-template-columns: 1fr; } header { gap: 12px; } h1 { font-size: 20px; } }
+
+/* IGL root is two levels above the static tool. */
+.igl-return { display: inline-block; margin-bottom: 8px; color: #1565c0; font-size: .875rem; font-weight: 600; }
+.igl-return:focus-visible { outline: 2px solid #1565c0; outline-offset: 3px; }
